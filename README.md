@@ -3,7 +3,7 @@
 Research in the Kirby Panel, for Kirby 5 and 6. The plugin adds a "Research" area where the [Automatio](https://automatio.ai) agent can:
 
 - **Research a question**: it searches the web, opens pages and answers with the sources.
-- **Write a draft**: an article about your topic in Markdown. One click saves it as a draft page.
+- **Write a draft**: an article about your topic. One click saves it as a draft page.
 - **Check a text**: which statements do public sources confirm or contradict?
 - **Read a page**: the text of one public page.
 
@@ -44,7 +44,7 @@ return [
 | `key` | none | The Automatio API key. It stays on the server. |
 | `parent` | none | The id of the page under which drafts are saved, for example `notes`. Without it, drafts go to the top level. |
 | `template` | `default` | The template of a draft |
-| `field` | `text` | The textarea or Markdown field that takes the article |
+| `field` | `text` | The field that takes the article: blocks, layout, writer or textarea |
 
 ## Who may use it
 
@@ -64,6 +64,6 @@ Saving a draft also follows the permissions for making pages. A person can read 
 - A task takes from ten seconds to several minutes. The browser asks for the result every few seconds, and you can leave the page and come back.
 - What you type in the area is sent to automatio.ai, nothing else from your site. See the [privacy policy](https://automatio.ai/privacy). Prices are in the [API documentation](https://automatio.ai/api-docs).
 - An AI writes the answers. Check the sources before you publish. HTML and KirbyTags in an answer are saved as text.
-- Drafts are Markdown, so they fit a textarea field. A blocks field is not supported yet.
+- The plugin looks up the type of the field: a blocks or layout field gets real blocks, a writer field formatted text, a textarea Markdown.
 
 MIT licence. Questions: support@automatio.ai

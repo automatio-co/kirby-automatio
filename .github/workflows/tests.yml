@@ -50,5 +50,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: shots${{ matrix.php == '8.4' && '' || format('-{0}', matrix.php) }}
+          name: shots-${{ matrix.php }}
           path: shots

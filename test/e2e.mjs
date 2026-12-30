@@ -38,6 +38,9 @@ try {
   await page.getByText("Heat pumps in short").first().waitFor();
   await page.waitForTimeout(1500);
   assert.match(await page.content(), /moves heat instead/);
+  assert.equal(await page.locator(".k-block-type-heading").count(), 2, "The headings are blocks of their own");
+  assert.equal(await page.locator(".k-block-type-list").count(), 2);
+  assert.ok(!(await page.content()).includes("**heat**"), "Markdown signs in a blocks field");
   await page.screenshot({ path: "shots/draft.png" });
   const slug = saved.url.match(/heat-pumps-in-short-\d+/)[0];
   assert.equal((await (await browser.newContext()).request.get(`${base}/notes/${slug}`)).status(), 404, "The draft is public");

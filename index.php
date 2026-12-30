@@ -5,6 +5,10 @@ use Automatio\Client;
 use Automatio\Desk;
 use Automatio\Markdown;
 use Kirby\Cms\App;
+use Kirby\Cms\Blocks;
+use Kirby\Cms\Layouts;
+use Kirby\Cms\Page;
+use Kirby\Data\Json;
 use Kirby\Exception\Exception as KirbyException;
 use Kirby\Exception\PermissionException;
 use Kirby\Toolkit\Str;
@@ -19,6 +23,24 @@ if (function_exists('automatioResearchAllowed') === false) {
     }
 
     /**
+     * The article in the form the field keeps it: blocks, a layout, the HTML of a writer field, or Markdown.
+     */
+    function automatioResearchText(string $type, string $html, string $markdown): string
+    {
+        if ($type === 'blocks' || $type === 'layout') {
+            $blocks = Blocks::factory(Blocks::parse($html))->toArray();
+            return Json::encode($type === 'blocks' ? $blocks : Layouts::factory([
+                ['columns' => [['width' => '1/1', 'blocks' => $blocks]]],
+            ])->toArray());
+        }
+        if ($type === 'writer') {
+            return $html;
+        }
+        // An answer is text: no HTML and no KirbyTags of its own.
+        return (string) preg_replace('/(?<!\])\((?=[a-z0-9_-]+:)/i', '&#40;', Markdown::clean($markdown));
+    }
+
+    /**
      * Saves a draft through Kirby's own page actions, so the rules, hooks and permissions of the site apply.
      */
     function automatioResearchDraft(string $title, string $html, string $markdown): array
@@ -29,13 +51,15 @@ if (function_exists('automatioResearchAllowed') === false) {
         if ($parent === null) {
             throw new AutomatioException('The page "' . $id . '" from the option automatio.research.parent does not exist.', 400);
         }
-        // An answer is text: no HTML and no KirbyTags of its own.
-        $text = (string) preg_replace('/(?<!\])\((?=[a-z0-9_-]+:)/i', '&#40;', Markdown::clean($markdown));
+        $field = $kirby->option('automatio.research.field', 'text');
+        $new = [
+            'slug' => Str::slug($title) . '-' . date('YmdHis'),
+            'template' => $kirby->option('automatio.research.template', 'default'),
+        ];
         try {
-            $page = $parent->createChild([
-                'slug' => Str::slug($title) . '-' . date('YmdHis'),
-                'template' => $kirby->option('automatio.research.template', 'default'),
-                'content' => ['title' => $title, $kirby->option('automatio.research.field', 'text') => $text],
+            $type = (new Page($new + ['parent' => $id ? $parent : null]))->blueprint()->field($field)['type'] ?? 'textarea';
+            $page = $parent->createChild($new + [
+                'content' => ['title' => $title, $field => automatioResearchText($type, $html, $markdown)],
             ]);
         } catch (KirbyException $e) {
             throw new AutomatioException('Kirby did not save the page: ' . $e->getMessage(), 400, '', $e);
