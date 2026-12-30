@@ -1,0 +1,17 @@
+{
+    "name": "automatio/kirby-automatio",
+    "description": "Research a question, write a draft page with sources, check a text or read a page in the Kirby Panel, with the Automatio agent",
+    "type": "kirby-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": ["kirby", "kirby-cms", "kirby-plugin", "automatio", "ai", "ai-agent", "research", "panel"],
+    "homepage": "https://github.com/automatio-co/kirby-automatio",
+    "authors": [{ "name": "Automatio", "email": "support@automatio.ai", "homepage": "https://automatio.ai" }],
+    "support": {
+        "issues": "https://github.com/automatio-co/kirby-automatio/issues",
+        "source": "https://github.com/automatio-co/kirby-automatio"
+    },
+    "require": { "php": ">=8.2", "ext-curl": "*", "getkirby/composer-installer": "^1.2" },
+    "extra": { "installer-name": "automatio", "kirby": { "compatible": "^5.0 || ^6.0" } },
+    "config": { "allow-plugins": { "getkirby/composer-installer": true } }
+}

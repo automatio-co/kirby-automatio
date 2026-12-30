@@ -1,0 +1,5 @@
+node_modules/
+shots/
+automatio-php/
+package-lock.json
+package.json
