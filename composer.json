@@ -2,7 +2,7 @@
     "name": "automatio/kirby-automatio",
     "description": "Research a question, write a draft page with sources, check a text or read a page in the Kirby Panel, with the Automatio agent",
     "type": "kirby-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "keywords": ["kirby", "kirby-cms", "kirby-plugin", "automatio", "ai", "ai-agent", "research", "panel"],
     "homepage": "https://github.com/automatio-co/kirby-automatio",
